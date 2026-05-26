@@ -1,0 +1,65 @@
+================================================================================
+  STEP 3 — Install FFmpeg
+================================================================================
+
+📌  WHAT IS IT?
+────────────────────────────────────────────────────────────────────────────────
+  FFmpeg is a multimedia processing tool required by UdemySaver
+  to handle video files during the download process.
+
+
+📥  DOWNLOAD
+────────────────────────────────────────────────────────────────────────────────
+  1. Go to the official FFmpeg download page:
+
+     🔗  https://ffmpeg.org/download.html
+
+  2. Click on "Windows"
+  3. Select the "gyan.dev" option
+  4. Download the "release full" ZIP file
+
+
+📂  EXTRACT
+────────────────────────────────────────────────────────────────────────────────
+  Extract the downloaded ZIP file and place the folder at:
+
+      D:\ffmpeg
+
+  After extraction, the folder structure should look like this:
+
+      D:\ffmpeg\
+      ├── bin\
+      │   ├── ffmpeg.exe
+      │   ├── ffplay.exe
+      │   └── ffprobe.exe
+      ├── doc\
+      └── presets\
+
+  ⚠️  The path D:\ffmpeg\bin must exist before the next step.
+
+
+🛠️  ADD TO PATH
+────────────────────────────────────────────────────────────────────────────────
+  Open PowerShell as Administrator and run:
+
+      [System.Environment]::SetEnvironmentVariable("PATH", $env:PATH + ";D:\ffmpeg\bin", "Machine")
+
+  ✔  This adds FFmpeg permanently to your system PATH.
+  ✔  No need to run this command again after restart.
+
+  📌  Note: If you extracted FFmpeg to a different location,
+             replace D:\ffmpeg\bin with your actual path.
+
+
+✅  VERIFICATION
+────────────────────────────────────────────────────────────────────────────────
+  Close the current PowerShell window, open a new one, and run:
+
+      ffmpeg -version
+
+  If version information is printed — this step is complete. ✓
+
+  ⚠️  You must open a NEW PowerShell window after adding to PATH.
+      The current window will not reflect the change.
+
+================================================================================

@@ -1,0 +1,70 @@
+================================================================================
+  STEP 7 — Run UdemySaver
+================================================================================
+ 
+📌  BEFORE YOU START
+────────────────────────────────────────────────────────────────────────────────
+  Make sure all previous steps have been completed:
+ 
+  ✔  Step 1 — Visual Studio Build Tools installed
+  ✔  Step 2 — vcpkg and all libraries installed
+  ✔  Step 3 — FFmpeg installed and added to PATH
+  ✔  Step 4 — UdemySaver successfully built
+  ✔  Step 5 — settings.ini created with valid token
+  ✔  Step 6 — mitmproxy installed
+ 
+ 
+🖥️  TERMINAL 1 — Start the proxy
+────────────────────────────────────────────────────────────────────────────────
+  Open the first PowerShell window and run:
+ 
+      cd D:\UdemySaver
+      mitmproxy -s udemy_proxy.py --listen-port 8888
+ 
+  ⚠️  Keep this window open. Closing it will stop all downloads.
+  📌  The mitmproxy interface will appear — this is normal, leave it.
+ 
+ 
+🖥️  TERMINAL 2 — Start the application
+────────────────────────────────────────────────────────────────────────────────
+  Open a second PowerShell window and run:
+ 
+      cd D:\UdemySaver\build\UdemySaver\Release
+      .\UdemySaver.exe
+ 
+ 
+🌐  OPEN IN BROWSER
+────────────────────────────────────────────────────────────────────────────────
+  With both terminals running, open your browser and go to:
+ 
+      http://127.0.0.1:8080
+ 
+  ✔  Your Udemy library will load automatically
+  ✔  Click on a course and press the "Download" button
+  ✔  Files are saved to D:\UdemySaver\downloads\
+ 
+ 
+🔁  FOR FUTURE USE
+────────────────────────────────────────────────────────────────────────────────
+  Next time you want to use UdemySaver, just run these two commands:
+ 
+  Terminal 1:
+      cd D:\UdemySaver
+      mitmproxy -s udemy_proxy.py --listen-port 8888
+ 
+  Terminal 2:
+      cd D:\UdemySaver\build\UdemySaver\Release
+      .\UdemySaver.exe
+ 
+  Then open http://127.0.0.1:8080 in your browser.
+ 
+ 
+✅  TROUBLESHOOTING
+────────────────────────────────────────────────────────────────────────────────
+  Page not loading        →  Check that UdemySaver.exe is running
+  Courses not showing     →  Check that mitmproxy is running and
+                             your token is correct in settings.ini
+  Download not starting   →  Check that settings.ini is in the same
+                             folder as UdemySaver.exe
+ 
+================================================================================

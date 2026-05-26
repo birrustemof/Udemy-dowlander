@@ -1,0 +1,54 @@
+================================================================================
+  STEP 1 — Visual Studio Build Tools Installation
+================================================================================
+
+📥  DOWNLOAD
+────────────────────────────────────────────────────────────────────────────────
+  Download the Build Tools from the official Microsoft page:
+
+  🔗  https://visualstudio.microsoft.com/visual-cpp-build-tools/
+
+  Run the downloaded file as Administrator.
+
+
+⚙️  WORKLOAD SELECTION
+────────────────────────────────────────────────────────────────────────────────
+  Once the installer opens, select the following workload
+  under the "Workloads" tab:
+
+  ✅  Desktop development with C++
+
+  ⚠️  This selection is mandatory. Nothing will build without it.
+
+
+🧩  VERIFY COMPONENTS
+────────────────────────────────────────────────────────────────────────────────
+  On the right panel under "Installation details",
+  make sure the following components are checked:
+
+  ✔  MSVC v143 (or latest)          — C++ compiler
+  ✔  Windows 11 SDK                 — system libraries
+  ✔  C++ CMake tools for Windows    — build system
+  ✔  Ninja build tools              — fast build tool
+
+  📌  Note: If VS Build Tools 2026 is already installed,
+             click "Modify" and verify the components above.
+             Add any that are missing.
+
+
+🚀  INSTALL
+────────────────────────────────────────────────────────────────────────────────
+  1. Click the "Install" button
+  2. The process may take 10–30 minutes — do not interrupt it
+  3. Restart your computer once installation is complete
+
+
+✅  VERIFICATION
+────────────────────────────────────────────────────────────────────────────────
+  After restarting, open PowerShell as Administrator and run:
+
+      cmake --version
+
+  If a version number is printed — this step is complete. ✓
+
+================================================================================

@@ -1,0 +1,74 @@
+================================================================================
+  STEP 4 — Clone and Build UdemySaver
+================================================================================
+
+📌  WHAT HAPPENS HERE?
+────────────────────────────────────────────────────────────────────────────────
+  The UdemySaver source code is downloaded from GitHub and
+  compiled into an executable using CMake and the libraries
+  installed in the previous steps.
+
+
+📥  STEP 4.1 — Clone the repository
+────────────────────────────────────────────────────────────────────────────────
+  Open PowerShell as Administrator and run:
+
+      cd D:\
+      git clone https://github.com/jadis0x/UdemySaver.git
+      cd UdemySaver
+
+  ✔  This downloads the full source code into D:\UdemySaver
+
+
+🔨  STEP 4.2 — Configure the build
+────────────────────────────────────────────────────────────────────────────────
+  Run the following command to configure CMake with vcpkg:
+
+      cmake -S . -B build -DCMAKE_TOOLCHAIN_FILE=C:/vcpkg/scripts/buildsystems/vcpkg.cmake -DVCPKG_TARGET_TRIPLET=x64-windows
+
+  ✔  -S .                    — source directory (current folder)
+  ✔  -B build                — output build files into the "build" folder
+  ✔  CMAKE_TOOLCHAIN_FILE    — links vcpkg so CMake finds all libraries
+  ✔  VCPKG_TARGET_TRIPLET    — targets 64-bit Windows
+
+
+🚀  STEP 4.3 — Compile the project
+────────────────────────────────────────────────────────────────────────────────
+  Run the following command to compile:
+
+      cmake --build build --config Release
+
+  ⏳  This may take 5–15 minutes depending on your hardware.
+      Do not close the window while it is running.
+
+  📌  If any errors appear, make sure:
+      — All vcpkg packages from Step 2 are installed
+      — FFmpeg is placed at D:\ffmpeg (Step 3)
+      — PowerShell is running as Administrator
+
+
+📁  OUTPUT
+────────────────────────────────────────────────────────────────────────────────
+  Once the build is complete, the executable will be located at:
+
+      D:\UdemySaver\build\UdemySaver\Release\UdemySaver.exe
+
+  The full output folder structure:
+
+      D:\UdemySaver\
+      └── build\
+          └── UdemySaver\
+              └── Release\
+                  ├── UdemySaver.exe    ← main executable
+                  └── www\             ← web interface files
+
+
+✅  VERIFICATION
+────────────────────────────────────────────────────────────────────────────────
+  Confirm the executable exists by running:
+
+      Test-Path "D:\UdemySaver\build\UdemySaver\Release\UdemySaver.exe"
+
+  If the output is "True" — this step is complete. ✓
+
+================================================================================

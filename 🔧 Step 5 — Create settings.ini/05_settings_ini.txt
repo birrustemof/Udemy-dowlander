@@ -1,0 +1,70 @@
+================================================================================
+  STEP 5 — Create settings.ini
+================================================================================
+
+📌  WHAT IS IT?
+────────────────────────────────────────────────────────────────────────────────
+  settings.ini is the configuration file that UdemySaver reads
+  on startup. It contains your Udemy credentials, proxy settings,
+  and download preferences.
+
+
+📂  FILE LOCATION
+────────────────────────────────────────────────────────────────────────────────
+  Create the file in the same folder as the executable:
+
+      D:\UdemySaver\build\UdemySaver\Release\settings.ini
+
+  ⚠️  The file must be in the exact same folder as UdemySaver.exe
+      Otherwise the application will not find it on startup.
+
+
+📝  FILE CONTENT
+────────────────────────────────────────────────────────────────────────────────
+  Open Notepad, paste the following, and save as settings.ini:
+
+      udemy_access_token=PASTE_YOUR_TOKEN_HERE
+      udemy_client_id=PASTE_YOUR_CLIENT_ID_HERE
+      udemy_api_base=https://www.udemy.com
+      http_proxy=http://127.0.0.1:8888
+      download_subtitles=true
+      download_assets=true
+
+  ⚠️  When saving in Notepad, make sure to:
+      — Set "Save as type" to "All Files (*.*)"
+      — Set the filename to exactly: settings.ini
+      — Do NOT save as settings.ini.txt
+
+
+🔑  HOW TO GET YOUR ACCESS TOKEN
+────────────────────────────────────────────────────────────────────────────────
+  1. Open your browser and log in to https://www.udemy.com
+  2. Press F12 to open Developer Tools
+  3. Go to the "Application" tab (Chrome) or "Storage" tab (Firefox)
+  4. In the left panel, expand: Cookies → https://www.udemy.com
+  5. Find the cookie named: access_token
+  6. Copy the FULL value — it contains two parts separated by a colon
+
+     Format:  xxxxxxxxxxxxxxxx:yyyyyyyyyyyyyyyy
+                     ↑                  ↑
+                 public key         private key
+
+  ⚠️  You must copy BOTH parts including the colon ( : ) in the middle.
+      Copying only one part will cause authentication to fail.
+
+
+🪪  HOW TO GET YOUR CLIENT ID
+────────────────────────────────────────────────────────────────────────────────
+  In the same Cookies panel, find the cookie named: client_id
+  Copy its value and paste it into settings.ini
+
+
+✅  VERIFICATION
+────────────────────────────────────────────────────────────────────────────────
+  Confirm the file exists by running in PowerShell:
+
+      Test-Path "D:\UdemySaver\build\UdemySaver\Release\settings.ini"
+
+  If the output is "True" — this step is complete. ✓
+
+================================================================================

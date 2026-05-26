@@ -1,0 +1,52 @@
+================================================================================
+  STEP 6 — Install mitmproxy
+================================================================================
+
+📌  WHAT IS IT
+────────────────────────────────────────────────────────────────────────────────
+  mitmproxy is a local proxy tool that intercepts and forwards
+  requests between UdemySaver and Udemy's servers.
+
+  Udemy uses Cloudflare bot protection which blocks automated
+  requests. Routing traffic through mitmproxy makes requests
+  appear as if they come from a real browser, bypassing this
+  protection.
+
+
+🐍  STEP 6.1 — Install Python (if not already installed)
+────────────────────────────────────────────────────────────────────────────────
+  mitmproxy requires Python. Check if it is already installed
+
+      python --version
+
+  If a version number is printed — Python is already installed.
+  Skip to Step 6.2.
+
+  If not found, download and install Python from
+
+  🔗  httpspython.orgdownloads
+
+  ⚠️  During installation, make sure to check
+      ✅  Add Python to PATH
+      This option is on the first screen of the installer.
+      If missed, Python commands will not work in PowerShell.
+
+
+📦  STEP 6.2 — Install mitmproxy
+────────────────────────────────────────────────────────────────────────────────
+  Open PowerShell and run
+
+      pip install mitmproxy
+
+  ⏳  This may take 1–3 minutes depending on your connection.
+
+
+✅  VERIFICATION
+────────────────────────────────────────────────────────────────────────────────
+  Once installation is complete, verify with
+
+      mitmproxy --version
+
+  If version information is printed — this step is complete. ✓
+
+================================================================================

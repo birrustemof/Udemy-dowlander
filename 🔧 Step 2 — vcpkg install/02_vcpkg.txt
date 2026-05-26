@@ -1,0 +1,63 @@
+================================================================================
+  STEP 2 — Install vcpkg
+================================================================================
+
+📌  WHAT IS IT?
+────────────────────────────────────────────────────────────────────────────────
+  vcpkg is Microsoft's C++ package manager that automatically
+  downloads and builds all required libraries.
+  All of UdemySaver's dependencies will be installed through it.
+
+
+🖥️  STEP 2.1 — Clone and bootstrap vcpkg
+────────────────────────────────────────────────────────────────────────────────
+  Open PowerShell as Administrator and run the following
+  commands in order:
+
+      cd C:\
+      git clone https://github.com/microsoft/vcpkg.git
+      cd vcpkg
+      .\bootstrap-vcpkg.bat
+      .\vcpkg integrate install
+
+  ✔  bootstrap-vcpkg.bat  — builds the vcpkg executable
+  ✔  integrate install    — registers vcpkg with Visual Studio
+
+  ⚠️  Note: Git must be installed beforehand.
+             If not, download it from https://git-scm.com
+
+
+📦  STEP 2.2 — Install required libraries
+────────────────────────────────────────────────────────────────────────────────
+  Run the following commands in the same PowerShell window:
+
+      .\vcpkg install curl:x64-windows
+      .\vcpkg install boost-system:x64-windows
+      .\vcpkg install boost-thread:x64-windows
+      .\vcpkg install boost-beast:x64-windows
+      .\vcpkg install nlohmann-json:x64-windows
+
+  ⏳  This process may take 10–20 minutes depending on
+      your internet speed. Do not close the window.
+
+  📌  Each package is downloaded and compiled individually.
+      If a package fails, simply re-run that specific command.
+
+
+✅  VERIFICATION
+────────────────────────────────────────────────────────────────────────────────
+  Once all packages are installed, verify with:
+
+      .\vcpkg list
+
+  The following entries should appear in the list:
+
+  ✔  curl:x64-windows
+  ✔  boost-system:x64-windows
+  ✔  boost-thread:x64-windows
+  ✔  boost-beast:x64-windows
+  ✔  nlohmann-json:x64-windows
+
+  If all packages are listed — this step is complete. ✓
+
+================================================================================
